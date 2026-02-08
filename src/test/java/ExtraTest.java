@@ -9,6 +9,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+
 public class ExtraTest extends AbstractParent {
 
     private static Calculator calculator = new Calculator();
@@ -31,36 +35,48 @@ public class ExtraTest extends AbstractParent {
     public void testReset() {
         System.out.println("  Reset calculator.");
         calculator.reset();
-        assertEquals(0, calculator.getResult(), "Reset failed");
+        assertEquals(0.0, calculator.getResult(), "Reset failed");
+    }
+    @ParameterizedTest(name = "square({0}) = {1}")
+    @CsvSource({
+        "2, 4",
+        "4, 16",
+        "5, 25"
+    })
+    public void testSquare(int input, double expected) {
+        calculator.square(input);
+        assertEquals(expected, calculator.getResult(), DELTA,
+            "Squaring number " + input + " is incorrect");
     }
 
     @Test
     public void testSquare2() {
         calculator.square(2);
-        assertEquals(4, calculator.getResult(), "Squaring number 2 is incorrect");
+        assertEquals(4.0, calculator.getResult(), "Squaring number 2 is incorrect");
     }
 
     @Test
     public void testSquare4() {
         calculator.square(4);
-        assertEquals(16, calculator.getResult(), "Squaring number 4 is incorrect");
+        assertEquals(16.0, calculator.getResult(), "Squaring number 4 is incorrect");
     }
 
     @Test
     public void testSquare5() {
         calculator.square(5);
-        assertEquals(25, calculator.getResult(), DELTA, "Squaring number 5 is incorrect");
+        assertEquals(25.0, calculator.getResult(), DELTA, "Squaring number 5 is incorrect");
     }
 
     @Test
     public void testSquareRoot2() {
         calculator.squareRoot(2);
         // Add assertXXX() here, expected result should be (int) Math.sqrt(2)
+        assertEquals(Math.sqrt(2), calculator.getResult(), DELTA, "Square root of 2 is incorrect");
     }
 
     @Test
     @DisplayName("Test negative square root")
     public void testSquareRootNegative() {
-        fail("TEST HAS NOT BEEN IMPLEMENTED YET.");
+        assertThrows(ArithmeticException.class, () -> calculator.squareRoot(-9), "Negative square root should throw exception");
     }
 }

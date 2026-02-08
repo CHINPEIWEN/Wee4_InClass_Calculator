@@ -30,14 +30,14 @@ public class CalculatorTest { // The class name must end with Test
     public void testAdd() {
         calculator.add(1);
         calculator.add(2);
-        assertEquals(4, calculator.getResult(), "The sum of numbers 1 and 2 is incorrect");
+        assertEquals(3.0, calculator.getResult(), "The sum of numbers 1 and 2 is incorrect");
     }
 
     @Test
     public void testSubtract() {
         calculator.add(10);
         calculator.subtract(2);
-        assertEquals(8, calculator.getResult(), "The difference between 10 and 2 is incorrect");
+        assertEquals(8.0, calculator.getResult(), "The difference between 10 and 2 is incorrect");
     }
 
     @Test
@@ -45,7 +45,7 @@ public class CalculatorTest { // The class name must end with Test
     public void testDivide() {
         calculator.add(8);
         calculator.divide(2);
-        assertEquals(5, calculator.getResult(), "Division 8/2 is incorrect");
+        assertEquals(4.0, calculator.getResult(), "Division 8/2 is incorrect");
     }
 
     // The correct result of this test is that division by zero throws an exception,
@@ -59,8 +59,10 @@ public class CalculatorTest { // The class name must end with Test
     }
 
     @Test
-    @Disabled("NOTE – The multiply() method is not implemented yet and should not be run")
     public void testMultiply() {
-        fail("TEST HAS NOT BEEN IMPLEMENTED YET");
+        calculator.add(5);
+        calculator.multiply(4);
+        assertEquals(20.0, calculator.getResult(), DELTA);
     }
+
 }
